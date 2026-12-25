@@ -1,0 +1,23 @@
+# Arif Mammadov
+
+> Senior software engineer in Riga, Latvia, with 10+ years in React, TypeScript and Laravel. Designs and builds things for businesses. Founder of Uponco, an appointment booking product.
+
+For work enquiries, email arif.mmdv@gmail.com.
+
+## Pages
+
+- [Full profile in Markdown](https://arifmammadov.com/index.md): work, experience, education and skills on one page
+- [About](https://arifmammadov.com/about.html): background, and what Arif cares about
+- [Contact](https://arifmammadov.com/contact.html): email and LinkedIn
+- [Resume](https://arifmammadov.com/Arif-Mammadov-Resume.pdf): PDF
+- [Privacy](https://arifmammadov.com/privacy.html): what this site does and doesn’t collect
+
+## Data
+
+- [Projects and contact details](https://arifmammadov.com/profile.json): JSON
+- [MCP server card](https://arifmammadov.com/.well-known/mcp/server-card.json): read-only MCP server at https://arifmammadov.com/mcp, no sign-in
+
+## Optional
+
+- [Uponco](https://uponco.com/): appointment booking software
+- [LinkedIn](https://www.linkedin.com/in/arifmammadov/)

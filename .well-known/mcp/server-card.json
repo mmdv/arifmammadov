@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "com.arifmammadov/profile",
+  "version": "1.0.0",
+  "title": "Arif Mammadov",
+  "description": "Read-only profile, projects and contact details of software engineer Arif Mammadov.",
+  "websiteUrl": "https://arifmammadov.com/",
+  "icons": [{ "src": "https://arifmammadov.com/favicons/android-icon-192x192.png", "mimeType": "image/png", "sizes": ["192x192"] }],
+  "remotes": [
+    { "type": "streamable-http", "url": "https://arifmammadov.com/mcp", "supportedProtocolVersions": ["2025-11-25", "2025-06-18"] }
+  ],
+  "serverInfo": { "name": "com.arifmammadov/profile", "title": "Arif Mammadov", "version": "1.0.0" },
+  "protocolVersion": "2025-11-25",
+  "transport": { "type": "streamable-http", "endpoint": "https://arifmammadov.com/mcp" },
+  "capabilities": { "tools": {} },
+  "authentication": { "required": false }
+}

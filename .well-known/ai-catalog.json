@@ -1,0 +1,10 @@
+{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:arifmammadov.com:mcp:profile",
+      "type": "application/mcp-server-card+json",
+      "url": "https://arifmammadov.com/mcp/server-card"
+    }
+  ]
+}

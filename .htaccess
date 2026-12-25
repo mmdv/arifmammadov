@@ -1,0 +1,32 @@
+# If the server already has an .htaccess, add these lines to it instead of replacing it.
+DirectoryIndex index.html
+AddDefaultCharset utf-8
+AddType text/markdown .md
+AddCharset utf-8 .md .txt .json .xml
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # In the repository, but not part of the site
+  RewriteRule ^(\.git|\.githooks|\.gitignore|\.claude|tools|new-branding|README\.md)(/|$) - [R=404,L]
+  # MCP server
+  RewriteRule ^mcp/?$ mcp.php [L]
+  RewriteRule ^mcp/server-card$ mcp.php?card=1 [L]
+  # Markdown for agents that ask for it
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteRule ^(index\.html)?$ index.md [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "^index\.(html|md)$">
+    # No inner quotes: Hostinger would send the escaping backslashes too
+    Header set Link "</llms.txt>; rel=describedby, </index.md>; rel=alternate, </sitemap.xml>; rel=sitemap"
+    Header merge Vary Accept
+  </FilesMatch>
+  <FilesMatch "^(server-card|ai-catalog|profile)\.json$">
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET"
+    Header set Access-Control-Allow-Headers "Content-Type, If-None-Match"
+    Header set Access-Control-Expose-Headers "ETag"
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+</IfModule>
