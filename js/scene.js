@@ -14,13 +14,34 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const ease = (t) => t * t * (3 - 2 * t);
 
 // Centre lines of the strokes in new-branding/logo.svg.
-// The peak is the A. The f (left side) and the r (bottom) share the bottom-left corner.
-const PIECES = {
-  a: [[[350, 220], [440, 40], [620, 400]]],
-  r: [[[40, 840], [440, 640], [540, 840]]],
-  f: [[[40, 840], [290, 340], [380, 520]]],
-  i: [[[740, 640], [840, 840]], [[680, 519]]],
+const LINES = {
+  top: [[350, 220], [440, 40], [620, 400]],
+  left: [[40, 840], [290, 340], [380, 520]],
+  bottom: [[40, 840], [440, 640], [540, 840]],
+  leg: [[740, 640], [840, 840]],
+  dot: [[680, 519]],
 };
+// The letters inside the logo. A is the left and bottom strokes, F is the left side with its two arms,
+// r is the bottom stroke and i is the right leg. A shares its strokes with F and r, so it lifts out as a copy.
+// from: base point in the logo, x: where that base stands in the row, turn: radians that stand it upright,
+// at: when it leaves, to: its joints as a letter, measured from the base along the original directions
+const TILT = Math.atan(0.5);
+const go = (...parts) => parts.reduce(([x, y], [deg, len]) => [x + Math.cos(deg) * len, y + Math.sin(deg) * len], [0, 0]);
+const UP = Math.PI / 2 - TILT, DOWN = -UP, ALONG = TILT, LEAN = Math.PI / 2 + TILT;
+const LETTERS = {
+  a: { from: [0, 0.4], x: 0, turn: 0, at: 0, to: {
+    left: [go(), go([UP, 6.48]), go([UP, 6.48], [DOWN, 2.33])],
+    bottom: [go(), go([ALONG, 5.19]), go([ALONG, 5.19], [DOWN, 2.59])],
+  } },
+  r: { from: [0, 0.4], x: 7.2, turn: UP, at: 0.15, to: { bottom: [go(), go([ALONG, 3.8]), go([ALONG, 3.8], [DOWN, 1.6])] } },
+  i: { from: [8, 0.4], x: 10.2, turn: -TILT, at: 0.3, to: { leg: [go([LEAN, 2.7]), go()], dot: [go([LEAN, 4.1])] } },
+  f: { from: [0, 0.4], x: 12.1, turn: TILT, at: 0.45, to: {
+    left: [go(), go([UP, 3.1]), go([UP, 3.1], [DOWN, 1.7])],
+    top: [go([UP, 4.44]), go([UP, 5.8]), go([UP, 5.8], [DOWN, 2.7])],
+  } },
+};
+// The logo and the row share one centre
+const ROW_SHIFT = 4 - 7.15;
 const toWorld = ([x, y]) => [(x - 40) / 100, (880 - y) / 100];
 
 // Outline of a round-capped, round-joined stroke
@@ -118,7 +139,7 @@ export function createScene(canvas) {
   scene.add(new T.LineSegments(tickGeo, new T.LineBasicMaterial({ color: 0x6d6d68 })));
 
   const flat = (mesh, y) => { mesh.rotation.x = -Math.PI / 2; mesh.position.y = y; scene.add(mesh); return mesh; };
-  flat(new T.Mesh(new T.CircleGeometry(0.14, 32), new T.MeshBasicMaterial({ color: YELLOW, toneMapped: false })), 0.02);
+  const needle = flat(new T.Mesh(new T.CircleGeometry(0.14, 32), new T.MeshBasicMaterial({ color: YELLOW, toneMapped: false })), 0.02);
 
   const makeRing = (radius, width) => flat(new T.Mesh(new T.RingGeometry(radius - width, radius + width, 256, 1), ringMaterial(YELLOW)), 0.016);
   const heroRing = makeRing(REACH, 0.055);
@@ -128,39 +149,45 @@ export function createScene(canvas) {
   const compass = new T.Group();
   scene.add(compass);
   const material = new T.MeshPhysicalMaterial({ color: YELLOW, roughness: 0.5, metalness: 0, specularIntensity: 0.35, clearcoat: 0.15, clearcoatRoughness: 0.3 });
-  const pieces = {};
-  for (const [name, strokes] of Object.entries(PIECES)) {
+  const letters = {};
+  for (const [name, { from, to }] of Object.entries(LETTERS)) {
     const g = new T.Group();
-    for (const pts of strokes) {
-      const geo = new T.ExtrudeGeometry(strokeShape(pts.map(toWorld)), {
+    for (const [line, target] of Object.entries(to)) {
+      const joints = LINES[line].map(toWorld).map(([x, y]) => [x - from[0], y - from[1]]);
+      let geo = new T.ExtrudeGeometry(strokeShape(joints), {
         depth: 0.64, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.08, bevelOffset: -0.08, bevelSegments: 4,
       });
       geo.translate(0, 0, -0.32);
-      const mesh = new T.Mesh(T.toCreasedNormals(geo, 0.45), material);
+      geo = T.toCreasedNormals(geo, 0.45);
+      // Every vertex belongs to its nearest joint. Moving the joints changes the lengths and keeps the thickness.
+      const p = geo.attributes.position;
+      const move = new Float32Array(p.count * 3);
+      for (let n = 0; n < p.count; n++) {
+        const near = joints.map(([x, y]) => Math.hypot(p.getX(n) - x, p.getY(n) - y));
+        const j = near.indexOf(Math.min(...near));
+        move[n * 3] = target[j][0] - joints[j][0];
+        move[n * 3 + 1] = target[j][1] - joints[j][1];
+      }
+      geo.morphAttributes.position = [new T.Float32BufferAttribute(move, 3)];
+      geo.morphTargetsRelative = true;
+      const mesh = new T.Mesh(geo, material);
       mesh.castShadow = mesh.receiveShadow = true;
+      mesh.frustumCulled = false;
       g.add(mesh);
     }
     compass.add(g);
-    pieces[name] = g;
+    letters[name] = g;
   }
-  // Taken apart, each piece turns upright around its base and the row reads A, r, i, f.
-  // from: base point inside the logo, to: x of that base in the row, turn: radians, mid: x of its label
-  const TILT = Math.atan(0.5);
-  const SPELL = {
-    a: { from: [5.8, 4.8], to: 0.9, turn: 0, mid: -0.9 },
-    r: { from: [0, 0.4], to: 2.6, turn: Math.PI / 2 - TILT, mid: 3.4 },
-    i: { from: [8, 0.4], to: 6.5, turn: -TILT, mid: 6.5 },
-    f: { from: [0, 0.4], to: 8.1, turn: TILT, mid: 8.7 },
-  };
-  function spell(name, s) {
-    const { from, to, turn } = SPELL[name];
-    const c = Math.cos(turn * s), n = Math.sin(turn * s);
-    pieces[name].rotation.z = turn * s;
-    pieces[name].position.set(
-      lerp(from[0], to, s) - (c * from[0] - n * from[1]),
-      lerp(from[1], 0.4, s) - (n * from[0] + c * from[1]),
-      0,
-    );
+  function spell(name, split) {
+    const { from, x, turn, at } = LETTERS[name];
+    const s = ease(clamp((split - at) / 0.55));
+    const g = letters[name];
+    g.rotation.z = turn * s;
+    // Swing forward on the way, so the letters pass in front of each other
+    g.position.set(lerp(from[0], x + ROW_SHIFT, s), from[1], Math.sin(s * Math.PI) * 1.6);
+    for (const mesh of g.children) mesh.morphTargetInfluences[0] = s;
+    // While the logo is whole, the A is only a copy of strokes that are already there
+    if (name === 'a') g.visible = s > 0;
   }
 
   // Scroll keyframes
@@ -181,12 +208,14 @@ export function createScene(canvas) {
 
     const top = (el) => el.getBoundingClientRect().top + scrollY;
     const q = (s) => document.querySelector(s);
-    const steps = [...document.querySelectorAll('#name .step')].map(top);
+    const show = top(q('#name .show')), wise = top(q('#name .step'));
     const wk = top(q('#work')), exp = top(q('#experience')), about = top(q('#about'));
     const sx = narrow ? 0 : -0.21, sy = narrow ? (W < 560 ? 0.17 : 0.15) + short * 0.09 : 0;
     const h = H;
     const hero = [1, 4.4, 24, 4, 3.9, 0, sx, sy];
-    const row = [4, 5, 31, 4, 4.6, 0, sx, sy];
+    // Centred, and far enough away for the whole row to fit any screen
+    const far = Math.max(28, 17.4 / (0.536 * (W / H))) / back;
+    const centre = [2.5, 4.6, far, 4, 3.6, 0, 0, 0];
     const work = [-11, 17, 32, 0, 2.2, 0, sx, sy];
     const table = [0, 31, 28, 0, 0.6, 0, sx * 1.15, narrow ? 0 : 0.02];
     const plan = [0, 44, 6, 0, 0, 0, 0, 0];
@@ -198,11 +227,13 @@ export function createScene(canvas) {
       [exp - h * 0.15,      ...table, 0, 1, 0, 0, 1, 0, 1, faint],
       [about - h * 0.75,    ...table, 0, 1, 0, 0, 1, 0, 1, faint],
       [about - h * 0.1,     ...plan, 0, 1, 0, 0, 1, 0, 1, 0.14],
-      [steps[0] - h * 0.9,  ...plan, 0, 1, 0, 0, 0, 0, 1, 0.14],
-      [steps[0] - h * 0.12, ...row, 1, 1, 0, 0, 0, 0, 0, 1],
-      [steps[0] + h * 0.2,  ...row, 1, 1, 0, 0, 0, 0, 0, 1],
-      [steps[1] - h * 0.25, ...work, 0, 1, 0, 1, 0, 0, 0, 1],
-      [steps[2] - h * 0.05, ...work, 0, 1, TAU, 1, 1, 0, 0, 1],
+      [show - h * 0.9,      ...plan, 0, 1, 0, 0, 0, 0, 1, 0.14],
+      [show - h * 0.1,      ...centre, 0, 1, 0, 0, 0, 0, 0, 1],
+      [show + h * 0.15,     ...centre, 0, 1, 0, 0, 0, 0, 0, 1],
+      [show + h * 1.25,     ...centre, 1, 1, 0, 0, 0, 0, 0, 1],
+      [show + h * 1.75,     ...centre, 1, 1, 0, 0, 0, 0, 0, 1],
+      [show + h * 2.75,     ...centre, 0, 1, 0, 1, 0, 0, 0, 1],
+      [wise - h * 0.05,     ...work, 0, 1, TAU, 1, 1, 0, 0, 1],
       [1e7,                 ...work, 0, 1, TAU, 1, 1, 0, 0, 1],
     ];
     jobs = [...document.querySelectorAll('.job')].map((el) => [top(el), el.offsetHeight]);
@@ -238,7 +269,6 @@ export function createScene(canvas) {
   addEventListener('pointerup', release);
   addEventListener('pointercancel', release);
 
-  const labels = Object.fromEntries([...document.querySelectorAll('[data-piece]')].map((el) => [el.dataset.piece, el]));
   const copies = document.querySelectorAll('.hero .copy, .step > div');
   const v = new T.Vector3();
   let y = scrollY, dirty = true, started = 0, raf = 0, last = 0, covered = false;
@@ -291,7 +321,8 @@ export function createScene(canvas) {
     heroEl.style.setProperty('--shade', narrow || !heroW ? 0 : clamp((0.75 - Math.cos(spin)) * 2));
     compass.rotation.y = spin;
     compass.scale.setScalar(scale);
-    for (const n in pieces) spell(n, split0);
+    for (const n in letters) spell(n, split0);
+    needle.visible = split0 === 0;
 
     camera.position.set(lx + (cx - lx) * back, ly + (cy - ly) * back, lz + (cz - lz) * back);
     camera.lookAt(lx, ly, lz);
@@ -311,14 +342,6 @@ export function createScene(canvas) {
     }
     canvas.style.opacity = opacity * (1 - fade * 0.88);
 
-    const show = clamp((split0 - 0.6) / 0.4) * (1 - fade);
-    for (const n in labels) {
-      labels[n].style.opacity = show;
-      if (!show) continue;
-      v.set(SPELL[n].mid, 0, 3);
-      compass.localToWorld(v).project(camera);
-      labels[n].style.transform = `translate(${(v.x * 0.5 + 0.5) * W}px, ${(-v.y * 0.5 + 0.5) * H}px) translate(-50%, -50%)`;
-    }
     renderer.render(scene, camera);
   }
 

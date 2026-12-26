@@ -97,6 +97,23 @@ sheet.addEventListener('focusin', (e) => {
   if (e.target !== sheet && !root.classList.contains('on-yellow')) scrollTo({ top: $('#contact').getBoundingClientRect().top + scrollY, behavior: 'instant' });
 });
 
+// Projects: swipe or scroll sideways, the arrows move one card
+const strip = $('#projects');
+const prev = $('#prev');
+const next = $('#next');
+const step = () => strip.children[1].offsetLeft - strip.children[0].offsetLeft;
+const slide = (dir) => strip.scrollBy({ left: dir * step(), behavior: reduced ? 'instant' : 'smooth' });
+const ends = () => {
+  const room = strip.scrollWidth - strip.clientWidth;
+  prev.disabled = strip.scrollLeft < 4;
+  next.disabled = strip.scrollLeft > room - 4;
+  $('.arrows').classList.toggle('none', room < 4);
+};
+prev.addEventListener('click', () => slide(-1));
+next.addEventListener('click', () => slide(1));
+strip.addEventListener('scroll', ends, { passive: true });
+new ResizeObserver(ends).observe(strip);
+
 const copy = $('#copy');
 copy.addEventListener('click', async () => {
   try {
@@ -113,7 +130,7 @@ copy.addEventListener('click', async () => {
 const start = async () => {
   if (reduced) { root.classList.add('no-scene'); return; }
   try {
-    const { createScene } = await import('./scene.js?v=e5bc4c48');
+    const { createScene } = await import('./scene.js?v=dc2f2fa2');
     stage = createScene($('#stage'));
     root.classList.add('has-scene');
     onScroll();

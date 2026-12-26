@@ -2,7 +2,7 @@
 
 I design and build things for businesses.
 
-I’m Arif Mammadov, a senior software engineer in Riga, Latvia. In 10+ years I’ve built payment forms, AI workflow tools, high-load applications and more than 100 client websites.
+I’m Arif Mammadov, a senior software engineer in Riga, Latvia. In 10+ years I’ve built payment forms, AI workflow tools and high-load applications, and worked on over 100 corporate websites.
 
 - Email: arif.mmdv@gmail.com
 - LinkedIn: https://www.linkedin.com/in/arifmammadov/
@@ -11,12 +11,21 @@ I’m Arif Mammadov, a senior software engineer in Riga, Latvia. In 10+ years I�
 
 ## Work
 
-- [Uponco](https://uponco.com/) (my own product, in beta): appointment booking for salons, studios, clinics and tutors. I’m the founder and only engineer: Laravel, React, Inertia.js and TypeScript.
-- ebar.az (coming soon): a light, multi-tenant inventory system. Every business gets its own separate stockroom, and all of them run on one platform.
+I decide what needs to be there, design it and build it. That goes for my own products and for the projects people bring to me.
+
+### My products
+
+I love crafting beautiful interfaces, and I love the UX process behind them: making every action easy to take. The Uponco and Ebar dashboards are the best showcase of both.
+
+- [Uponco](https://uponco.com/) (in beta): appointment booking for salons, studios, clinics and tutors. I’m the founder, designer and only engineer: Laravel, React, Inertia.js and TypeScript.
+- Ebar (coming soon, at ebar.az): a light, multi-tenant inventory system. Every business gets its own separate stockroom, and all of them run on one platform.
+
+### Projects for people and companies
+
 - [Flora Fauna Baku](https://www.florafaunabaku.com/): fertilizer supplier in Azerbaijan, with a product catalogue for orchards, greenhouses and field crops.
 - [Azar Mammadov](https://azarmammadov.com/): architect in Baku. A portfolio of interiors, landscapes and buildings.
 - [Habil Kuliev](https://habilkuliev.com/): creative producer. A portfolio of ceremonies and live events, from Paris 2024 to the Saudi Games.
-- [interlignes](https://interlignes.org/): a French-language journal where law students publish long-form articles.
+- [Interlignes](https://interlignes.org/): a French-language journal where law students publish long-form articles.
 
 ## Experience
 
@@ -50,10 +59,13 @@ Education: Bachelor’s degree, Electronics and Mobile Communications, Riga Tech
 
 ## Toolbox
 
-- Languages: JavaScript, TypeScript, PHP, HTML, CSS, Sass
-- Frontend: React, Next.js, Redux, Inertia.js, Tailwind CSS, WebSockets
-- Backend and tooling: Laravel, Docker, Git, CI/CD, Webpack, Vite, Figma
-- Quality and AI: unit testing, E2E testing, code review, AI-assisted development
+- Core: TypeScript, React, Next.js, PHP, Laravel, JavaScript
+- Styling: CSS, Sass, Less, Tailwind CSS, shadcn/ui. I write CSS from scratch, and know the tools built on top of it.
+- State and data: Redux, TanStack, Inertia.js, WebSockets. Client state, server data and real time.
+- Mobile: React Native. I’m building a mobile app with it now.
+- Backend: Database design, API design, Docker. The part behind the interface, on Laravel.
+- Quality: Unit testing, E2E testing, Code review, AI-assisted development. Tests and reviews, for my own code and for AI’s.
+- Workflow: Figma, Git, Vite, Webpack, CI/CD. From the design file to production.
 
 ## More
 
