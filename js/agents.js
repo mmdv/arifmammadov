@@ -23,7 +23,7 @@ const tools = [
   {
     name: 'list_projects',
     title: 'List projects',
-    description: 'Products and client websites Arif Mammadov has built, as JSON.',
+    description: 'Products Arif Mammadov has designed and built, as JSON.',
     inputSchema: none,
     run: async () => JSON.stringify((await profile()).projects),
   },

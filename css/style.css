@@ -66,6 +66,7 @@ header .pill:hover { background: var(--text); }
 .has-scene .hero.dragging { cursor: grabbing; user-select: none; }
 .hero .copy { width: min(46%, 660px); cursor: auto; }
 h1 { font-size: clamp(42px, 5.7vw, 92px); line-height: .98; }
+h1 span { color: var(--yellow); }
 .hero p { margin-top: 28px; max-width: 30em; font-size: 19px; color: var(--muted); }
 .row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
 .hint { position: absolute; right: var(--gutter); bottom: 26px; font-size: 15px; color: var(--muted); display: none; }

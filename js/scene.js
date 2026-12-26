@@ -223,8 +223,8 @@ export function createScene(canvas) {
     keys = [
       [0,                   ...hero, 0, 1, 0, 1, 1, 1, 0, 1],
       [wk - h * 0.1,        ...plan, 0, 1, 0, 1, 1, 0, 0, 0],
-      [exp - h * 0.9,       ...plan, 0, 1, 0, 1, 1, 0, 0, 0],
-      [exp - h * 0.15,      ...table, 0, 1, 0, 0, 1, 0, 1, faint],
+      [exp - h * 0.36,      ...plan, 0, 1, 0, 1, 1, 0, 0, 0],
+      [exp - h * 0.02,      ...table, 0, 1, 0, 0, 1, 0, 1, faint],
       [about - h * 0.75,    ...table, 0, 1, 0, 0, 1, 0, 1, faint],
       [about - h * 0.1,     ...plan, 0, 1, 0, 0, 1, 0, 1, 0.14],
       [show - h * 0.9,      ...plan, 0, 1, 0, 0, 0, 0, 1, 0.14],

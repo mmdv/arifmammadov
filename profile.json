@@ -10,10 +10,6 @@
   },
   "projects": [
     { "name": "Uponco", "type": "Own product", "role": "Product decisions, design and development", "url": "https://uponco.com/", "status": "In beta", "description": "Appointment booking for salons, studios, clinics and tutors. Arif is the founder and only engineer.", "stack": ["Laravel", "React", "Inertia.js", "TypeScript"] },
-    { "name": "Ebar", "type": "Own product", "role": "Product decisions, design and development", "status": "Coming soon", "description": "A light, multi-tenant inventory system: every business gets its own separate stockroom on one platform." },
-    { "name": "Flora Fauna Baku", "type": "Client project", "role": "Product decisions, design and development", "url": "https://www.florafaunabaku.com/", "status": "Live", "description": "Product catalogue for a fertilizer supplier in Azerbaijan." },
-    { "name": "Azar Mammadov", "type": "Client project", "role": "Product decisions, design and development", "url": "https://azarmammadov.com/", "status": "Live", "description": "Portfolio of an architect in Baku: interiors, landscapes and buildings." },
-    { "name": "Habil Kuliev", "type": "Client project", "role": "Product decisions, design and development", "url": "https://habilkuliev.com/", "status": "Live", "description": "Portfolio of a creative producer of ceremonies and live events." },
-    { "name": "Interlignes", "type": "Client project", "role": "Product decisions, design and development", "url": "https://interlignes.org/", "status": "Live", "description": "A French-language journal where law students publish long-form articles." }
+    { "name": "Ebar", "type": "Own product", "role": "Product decisions, design and development", "status": "Coming soon", "description": "A light, multi-tenant inventory system: every business gets its own separate stockroom on one platform." }
   ]
 }

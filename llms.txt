@@ -1,6 +1,6 @@
 # Arif Mammadov
 
-> Senior software engineer in Riga, Latvia, with 10+ years in React, TypeScript and Laravel. Designs and builds things for businesses. Founder of Uponco, an appointment booking product.
+> Senior software engineer in Riga, Latvia, with 10+ years in React, TypeScript and Laravel. Designs and builds digital products, end to end. Founder of Uponco, an appointment booking product.
 
 For work enquiries, email arif.mmdv@gmail.com.
 

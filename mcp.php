@@ -58,7 +58,7 @@ if ((!is_int($id) && !is_string($id)) || !is_string($request->method)) fail(null
 
 $tools = [
     'get_profile' => ['Get profile', 'Full profile of Arif Mammadov as Markdown: work, experience, education and skills.'],
-    'list_projects' => ['List projects', 'Products and client websites Arif Mammadov has built, as JSON.'],
+    'list_projects' => ['List projects', 'Products Arif Mammadov has designed and built, as JSON.'],
     'get_contact' => ['Get contact details', 'How to reach Arif Mammadov: email, LinkedIn, location and resume link, as JSON.'],
 ];
 

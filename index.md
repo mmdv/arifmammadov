@@ -1,6 +1,6 @@
 # Arif Mammadov, Software Engineer
 
-I design and build things for businesses.
+I design and build digital products, end to end.
 
 I’m Arif Mammadov, a senior software engineer in Riga, Latvia. In 10+ years I’ve built payment forms, AI workflow tools and high-load applications, and worked on over 100 corporate websites.
 
@@ -19,13 +19,6 @@ I love crafting beautiful interfaces, and I love the UX process behind them: mak
 
 - [Uponco](https://uponco.com/) (in beta): appointment booking for salons, studios, clinics and tutors. I’m the founder, designer and only engineer: Laravel, React, Inertia.js and TypeScript.
 - Ebar (coming soon, at ebar.az): a light, multi-tenant inventory system. Every business gets its own separate stockroom, and all of them run on one platform.
-
-### Projects for people and companies
-
-- [Flora Fauna Baku](https://www.florafaunabaku.com/): fertilizer supplier in Azerbaijan, with a product catalogue for orchards, greenhouses and field crops.
-- [Azar Mammadov](https://azarmammadov.com/): architect in Baku. A portfolio of interiors, landscapes and buildings.
-- [Habil Kuliev](https://habilkuliev.com/): creative producer. A portfolio of ceremonies and live events, from Paris 2024 to the Saudi Games.
-- [Interlignes](https://interlignes.org/): a French-language journal where law students publish long-form articles.
 
 ## Experience
 
